@@ -10,6 +10,7 @@ const HELP = `JH Code v${VERSION} — free open-source AI coding agent (bring yo
 
 Usage:
   jhcode              Start interactive session in current folder
+  jhcode --web        Start web GUI dashboard (http://127.0.0.1:4173)
   jhcode --resume     Resume last session for this folder
   jhcode --help       This help
   jhcode --version    Version
@@ -80,6 +81,14 @@ async function firstRunSetup(ask, print) {
 async function main(argv) {
   if (argv.includes('--help') || argv.includes('-h')) { console.log(HELP); return; }
   if (argv.includes('--version') || argv.includes('-v')) { console.log(VERSION); return; }
+  if (argv.includes('--web')) {
+    const { startServer } = require('./server');
+    const portArg = argv.find((a) => a.startsWith('--port='));
+    const port = portArg ? Number(portArg.split('=')[1]) : 4173;
+    await startServer(port);
+    console.log(`JH Code GUI running at http://127.0.0.1:${port}  (Ctrl+C to stop)`);
+    return; // server keeps process alive
+  }
 
   const root = process.cwd();
   const reader = makeReader(process.stdin);

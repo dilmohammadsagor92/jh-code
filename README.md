@@ -27,6 +27,27 @@ jhcode --help
 
 Or run without installing: `node bin/jhcode.js`
 
+## Web GUI dashboard 🖥️
+
+```bash
+jhcode --web
+# → JH Code GUI running at http://127.0.0.1:4173
+```
+
+Open the URL in your browser: dark professional dashboard with **Dashboard**
+(usage chart), **AI Playground** (multi-model chat, streaming), **DeepSeek
+Harness** (endpoint + API key + Test Connection), **AI Agents** (Research /
+Content / Data / Automation presets), **Code Studio** (editor + run JavaScript
+in-browser, HTML preview), **Projects** and **Settings**. Responsive — the
+sidebar collapses on mobile.
+
+- The GUI server binds **127.0.0.1 only** (your machine, not the internet).
+- API keys are stored only in your browser's localStorage, sent per-request
+  through the local server to your provider, and **never logged or saved
+  server-side**.
+- No external fonts/CDNs/images — works offline except the AI calls themselves.
+- Screenshot tip: open each screen and capture at 1440×900 for GitHub/README use.
+
 ## DeepSeek setup (2 minutes)
 
 1. Create an account at [platform.deepseek.com](https://platform.deepseek.com) and add a small balance.

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JH Code — Open-Source AI Coding Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">∞</span>
+      <span class="brand-name">JH Code</span>
+      <span class="brand-ver">v1.0.0</span>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-screen="dashboard" class="nav-item active"><span class="nav-ico">⌂</span>Dashboard</button>
+      <button data-screen="playground" class="nav-item"><span class="nav-ico">💬</span>AI Playground</button>
+      <button data-screen="harness" class="nav-item"><span class="nav-ico">🐋</span>DeepSeek Harness</button>
+      <button data-screen="agents" class="nav-item"><span class="nav-ico">🤖</span>AI Agents</button>
+      <button data-screen="studio" class="nav-item"><span class="nav-ico">&lt;/&gt;</span>Code Studio</button>
+      <button data-screen="workflows" class="nav-item"><span class="nav-ico">⚙</span>Workflows</button>
+      <button data-screen="projects" class="nav-item"><span class="nav-ico">📁</span>Projects</button>
+      <button data-screen="extensions" class="nav-item"><span class="nav-ico">🧩</span>Extensions</button>
+      <button data-screen="settings" class="nav-item"><span class="nav-ico">⚙</span>Settings</button>
+      <button data-screen="about" class="nav-item"><span class="nav-ico">ⓘ</span>About</button>
+    </nav>
+    <div class="unlimited-card">
+      <div class="unlimited-inf">∞</div>
+      <div class="unlimited-title">Unlimited AI Access</div>
+      <div class="unlimited-sub">Software-e kono limit nai.<br>Nijer API key, nijer control.</div>
+      <span class="badge-active">● Active</span>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <span class="online"><span class="dot"></span>Online</span>
+      <span class="topbar-spacer"></span>
+      <span class="user-chip"><span class="avatar">J</span><span id="userName">Jarif</span></span>
+    </header>
+
+    <!-- 1. Dashboard -->
+    <section class="screen active" id="screen-dashboard">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Welcome Back, <span id="heroName">Jarif</span>!</h1>
+          <p class="hero-sub">Your Ultimate Open-Source AI Platform</p>
+          <p class="hero-checks"><span>✔ Unlimited AI Usage</span><span>✔ DeepSeek Harness</span><span>✔ Multi-Model Support</span></p>
+          <p class="hero-tag">Create. Automate. Innovate.<br><span>Without Limits…</span></p>
+          <button class="btn-primary" data-goto="playground">Start Exploring →</button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><span class="hero-inf">∞</span></div>
+      </div>
+      <div class="card-grid">
+        <button class="feature-card" data-goto="playground"><span class="fc-ico blue">💬</span><span><b>AI Playground</b><small>Chat with any AI model</small></span></button>
+        <button class="feature-card" data-goto="harness"><span class="fc-ico cyan">🐋</span><span><b>DeepSeek Harness</b><small>Connect &amp; Use DeepSeek</small></span></button>
+        <button class="feature-card" data-goto="agents"><span class="fc-ico violet">🤖</span><span><b>AI Agents</b><small>Build Smart Agents</small></span></button>
+        <button class="feature-card" data-goto="studio"><span class="fc-ico green">&lt;/&gt;</span><span><b>Code Studio</b><small>Write, Debug &amp; Deploy</small></span></button>
+        <button class="feature-card" data-goto="workflows"><span class="fc-ico orange">⚙</span><span><b>Workflows</b><small>Automate Your Tasks</small></span></button>
+        <button class="feature-card" data-goto="projects"><span class="fc-ico sky">📁</span><span><b>Projects</b><small>Manage Your Projects</small></span></button>
+      </div>
+      <div class="dash-row">
+        <div class="panel status-panel">
+          <h3>System Status</h3>
+          <p><span class="dot"></span>Local server online</p>
+          <p id="harnessStatus"><span class="dot dot-off"></span>DeepSeek Harness not connected yet</p>
+          <canvas id="usageChart" width="360" height="70" aria-label="Token usage chart"></canvas>
+          <p class="muted small">Token usage — ei browser-er real local data</p>
+        </div>
+        <div class="panel tokens-panel">
+          <h3>Total Tokens</h3>
+          <div class="tokens-big"><span class="tokens-inf">∞</span> Unlimited</div>
+          <p class="muted" id="tokensUsed">Used so far: 0 tokens</p>
+          <p class="muted small">Software free &amp; unlimited — AI khoroch provider-er, nijer key diye.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AI Playground -->
+    <section class="screen" id="screen-playground">
+      <div class="screen-head">
+        <div><h2>AI Playground</h2><p class="muted">Chat, Create &amp; Explore with Multiple AI Models</p></div>
+        <button class="btn-primary" data-goto="settings">Model Manager ⚙</button>
+      </div>
+      <div class="model-chips" id="modelChips"></div>
+      <div class="playground-layout">
+        <div class="panel chat-panel">
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-welcome">
+              <div class="whale">🐋</div>
+              <div><b id="welcomeTitle">Hello! I'm DeepSeek.</b><p class="muted">How can I help you today?</p></div>
+            </div>
+            <div class="suggestions">
+              <button class="suggest">Write a Python script</button>
+              <button class="suggest">Explain a concept</button>
+              <button class="suggest">Generate a landing page</button>
+              <button class="suggest">Build a workflow</button>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input id="chatInput" type="text" placeholder="Type your prompt here…" autocomplete="off">
+            <button class="btn-send" id="chatSend" aria-label="Send">➤</button>
+          </div>
+        </div>
+        <aside class="panel model-info">
+          <h3>Model Info</h3>
+          <div class="mi-name"><span class="whale-sm">🐋</span><span><b id="miName">DeepSeek Chat</b><br><span class="connected" id="miStatus">● Not connected</span></span></div>
+          <dl>
+            <dt>Provider</dt><dd id="miProvider">DeepSeek</dd>
+            <dt>Model</dt><dd id="miModel">deepseek-chat</dd>
+            <dt>Endpoint</dt><dd id="miEndpoint">api.deepseek.com</dd>
+          </dl>
+          <h3>Quick Actions</h3>
+          <button class="quick" data-quick="Write code for: ">⌨ Code Generation</button>
+          <button class="quick" data-quick="Analyze this data: ">📊 Data Analysis</button>
+          <button class="quick" data-goto="studio">&lt;/&gt; Open Code Studio</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. DeepSeek Harness -->
+    <section class="screen" id="screen-harness">
+      <div class="screen-head">
+        <div><h2>DeepSeek Harness</h2><p class="muted">Connect, Configure &amp; Use DeepSeek Models</p></div>
+        <span class="badge-connected" id="harnessBadge">● Not connected</span>
+      </div>
+      <div class="panel harness-hero">
+        <div class="whale-big">🐋</div>
+        <div>
+          <h3>DeepSeek Harness</h3>
+          <p class="harness-state" id="harnessState">API key diye connect koro</p>
+          <p class="muted">Access the latest DeepSeek models with full power and flexibility. Key shudhu tomar browser-e thake, server-e save hoy na.</p>
+        </div>
+      </div>
+      <div class="harness-grid">
+        <div class="panel">
+          <h3>Connection Settings</h3>
+          <label>API Endpoint
+            <span class="inline-row"><input id="dsEndpoint" type="url" value="https://api.deepseek.com"><button class="btn-ghost" id="dsTest">Test</button></span>
+          </label>
+          <label>API Key
+            <span class="inline-row"><input id="dsKey" type="password" placeholder="sk-…" autocomplete="off"><button class="btn-ghost" id="dsKeyToggle" type="button">👁</button></span>
+          </label>
+          <label>Model
+            <select id="dsModel">
+              <option value="deepseek-chat">DeepSeek Chat (fast, sosta)</option>
+              <option value="deepseek-reasoner">DeepSeek Reasoner / R1 (deep thinking)</option>
+            </select>
+          </label>
+          <button class="btn-primary btn-wide" id="dsSave">Save Configuration</button>
+          <p class="muted small" id="dsMsg"></p>
+        </div>
+        <div class="panel">
+          <h3>Features</h3>
+          <ul class="check-list">
+            <li>✔ Latest Models</li>
+            <li>✔ High Performance</li>
+            <li>✔ Unlimited Access*</li>
+            <li>✔ Open Source</li>
+          </ul>
+          <p class="muted small">*Software unlimited. AI usage provider-er pricing onujayi — DeepSeek khub sosta, ba Ollama diye local free.</p>
+        </div>
+      </div>
+      <div class="panel ready-banner" id="readyBanner" hidden>
+        🚀 <b>DeepSeek Harness is ready to use!</b> <span class="muted">Start chatting or building with DeepSeek now.</span>
+        <button class="btn-primary" data-goto="playground">Open Playground →</button>
+      </div>
+    </section>
+
+    <!-- 4. AI Agents -->
+    <section class="screen" id="screen-agents">
+      <div class="screen-head">
+        <div><h2>AI Agents</h2><p class="muted">Build, Manage &amp; Deploy Smart AI Agents</p></div>
+      </div>
+      <div class="agent-tabs"><span class="chip chip-active" id="agentCount">All Agents (4)</span></div>
+      <div class="agent-list" id="agentList"></div>
+      <div class="panel">
+        <h3>Agent Runs</h3>
+        <p class="muted">Total runs (ei browser-e): <b id="agentRuns">0</b></p>
+      </div>
+    </section>
+
+    <!-- 5. Code Studio -->
+    <section class="screen" id="screen-studio">
+      <div class="screen-head">
+        <div><h2>Code Studio</h2><p class="muted">Code, Build &amp; Deploy with AI</p></div>
+        <span class="inline-row">
+          <select id="studioLang">
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="html">HTML</option>
+          </select>
+          <button class="btn-primary" id="studioRun">Run ▶</button>
+        </span>
+      </div>
+      <div class="panel editor-panel">
+        <div class="editor-tab"><span id="studioFile">main.js</span> ×</div>
+        <div class="editor-wrap">
+          <pre class="line-numbers" id="lineNumbers">1</pre>
+          <textarea id="studioCode" spellcheck="false">// Hello, JH Code!
+console.log("Hello, JH Code!");
+console.log("Unlimited possibilities!");</textarea>
+        </div>
+        <div class="terminal">
+          <div class="terminal-tabs"><span class="t-active">Terminal</span><span>Output</span></div>
+          <pre id="studioOut">$ Run chap dile output ekhane ashbe.</pre>
+        </div>
+        <div class="editor-status"><span id="cursorPos">Ln 1, Col 1</span><span>UTF-8</span><span id="studioLangLabel">JavaScript</span></div>
+      </div>
+    </section>
+
+    <!-- 6. Workflows -->
+    <section class="screen" id="screen-workflows">
+      <div class="screen-head"><div><h2>Workflows</h2><p class="muted">Automate Your Tasks</p></div></div>
+      <div class="panel">
+        <p>Workflow automation ekhono banano hoy ni — <b>coming soon</b>.</p>
+        <p class="muted">Ekhon agent preset diye Playground-e kaj chalate paro, ba CLI-te <code>jhcode</code> diye project-e agent chalao.</p>
+        <button class="btn-primary" data-goto="agents">AI Agents dekho →</button>
+      </div>
+    </section>
+
+    <!-- 7. Projects -->
+    <section class="screen" id="screen-projects">
+      <div class="screen-head"><div><h2>Projects</h2><p class="muted">Manage Your Projects (ei browser-e save thake)</p></div></div>
+      <div class="panel">
+        <span class="inline-row">
+          <input id="projectName" type="text" placeholder="Project name (e.g. my-website)">
+          <button class="btn-primary" id="projectAdd">＋ Add Project</button>
+        </span>
+        <ul class="project-list" id="projectList"></ul>
+        <p class="muted small">Tip: asol project folder-e terminal theke <code>jhcode</code> chalale AI file read/edit korte pare (approval diye).</p>
+      </div>
+    </section>
+
+    <!-- 8. Extensions -->
+    <section class="screen" id="screen-extensions">
+      <div class="screen-head"><div><h2>Extensions</h2><p class="muted">Add more power to JH Code</p></div></div>
+      <div class="panel">
+        <p>Extension system ekhono banano hoy ni — <b>coming soon</b>.</p>
+        <p class="muted">JH Code open source (MIT) — chaile nije feature jog kore GitHub-e contribute korte paro.</p>
+      </div>
+    </section>
+
+    <!-- 9. Settings -->
+    <section class="screen" id="screen-settings">
+      <div class="screen-head"><div><h2>Settings</h2><p class="muted">Provider keys &amp; appearance — sob ei browser-ei thake</p></div></div>
+      <div class="panel">
+        <h3>Providers</h3>
+        <div id="providerSettings"></div>
+        <p class="muted small">Key browser localStorage-e save hoy, shudhu local server hoye provider-er kache jay. Server-e kokhono save/log hoy na.</p>
+      </div>
+      <div class="panel">
+        <h3>Appearance</h3>
+        <label>Accent
+          <select id="accentSelect">
+            <option value="violet">Violet (default)</option>
+            <option value="cyan">Cyan</option>
+            <option value="green">Emerald</option>
+            <option value="orange">Orange</option>
+          </select>
+        </label>
+        <label>Your name <input id="nameInput" type="text" placeholder="Jarif"></label>
+        <button class="btn-primary" id="settingsSave">Save Settings</button>
+        <p class="muted small" id="settingsMsg"></p>
+      </div>
+    </section>
+
+    <!-- 10. About -->
+    <section class="screen" id="screen-about">
+      <div class="screen-head"><div><h2>About JH Code</h2><p class="muted">Free, open-source AI coding platform</p></div></div>
+      <div class="panel">
+        <p><b>JH Code v1.0.0</b> — OpenCode alternative, Jarif Hasan Sagor-er banano.</p>
+        <ul class="check-list">
+          <li>✔ CLI agent: <code>jhcode</code> — file read/edit approval diye</li>
+          <li>✔ Web GUI: <code>jhcode --web</code></li>
+          <li>✔ DeepSeek, OpenRouter, Groq, Ollama (local free) support</li>
+          <li>✔ MIT License — free, open source, kono subscription nai</li>
+        </ul>
+        <p class="muted">Software unlimited; AI compute provider-er (nijer API key) ba local model-e free. GitHub: github.com/dilmohammadsagor92/jh-code</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
